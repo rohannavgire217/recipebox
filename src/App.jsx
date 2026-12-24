@@ -171,13 +171,9 @@ function App() {
           aria-label="The Cozy Table home"
         >
           <span className="brand-mark" aria-hidden="true">
-            ct
+            SS
           </span>
-          <span className="brand-name">
-            The Cozy
-            <br />
-            Table<span className="brand-period">.</span>
-          </span>
+          <span className="brand-name">Saffron &amp; Salt</span>
         </a>
 
         <p className="sidebar-label">YOUR KITCHEN</p>
@@ -204,17 +200,6 @@ function App() {
             <span className="nav-count">{favourites.length}</span>
           </button>
         </nav>
-
-        <div className="sidebar-divider" />
-        <p className="sidebar-label">A LITTLE NOTE</p>
-        <div className="sidebar-note">
-          <span className="note-sparkle" aria-hidden="true">
-            ✳
-          </span>
-          <p>Good food doesn&apos;t need to be complicated.</p>
-          <span className="note-signoff">Take your time. Enjoy every bite.</span>
-        </div>
-
         <div className="sidebar-bottom">
           <span className="online-dot" />
           Your kitchen, your rules
@@ -232,50 +217,52 @@ function App() {
         />
 
         <div className="dashboard-content">
-          <section className="welcome-row">
-            <div>
-              <p className="eyebrow">A FRESH PAGE IN YOUR COOKBOOK</p>
-              <h1>What sounds good today?</h1>
-              <p className="welcome-subtitle">
-                Little joys, lovely ingredients, and something delicious.
-              </p>
-            </div>
-            <div className="welcome-art" aria-hidden="true">
-              <span className="art-sun" />
-              <span className="art-leaf art-leaf-one" />
-              <span className="art-leaf art-leaf-two" />
-              <span className="art-stem" />
-            </div>
-          </section>
+          <section className="overview-bento" aria-label="Kitchen overview">
+            <section className="welcome-row">
+              <div>
+                <p className="eyebrow">A FRESH PAGE IN YOUR COOKBOOK</p>
+                <h1>What sounds good today?</h1>
+                <p className="welcome-subtitle">
+                  Little joys, lovely ingredients, and something delicious.
+                </p>
+              </div>
+              <div className="welcome-art" aria-hidden="true">
+                <span className="art-sun" />
+                <span className="art-leaf art-leaf-one" />
+                <span className="art-leaf art-leaf-two" />
+                <span className="art-stem" />
+              </div>
+            </section>
 
-          <section className="stats-row" aria-label="Recipe collection summary">
-            <div className="stat-card">
-              <span className="stat-icon stat-icon-green" aria-hidden="true">
-                ✳
-              </span>
-              <div>
-                <span className="stat-number">{recipes.length}</span>
-                <span className="stat-label">lovely recipes</span>
+            <section className="stats-row" aria-label="Recipe collection summary">
+              <div className="stat-card">
+                <span className="stat-icon stat-icon-green" aria-hidden="true">
+                  ✳
+                </span>
+                <div>
+                  <span className="stat-number">{recipes.length}</span>
+                  <span className="stat-label">lovely recipes</span>
+                </div>
               </div>
-            </div>
-            <div className="stat-card">
-              <span className="stat-icon stat-icon-peach" aria-hidden="true">
-                ♧
-              </span>
-              <div>
-                <span className="stat-number">{vegetarianCount}</span>
-                <span className="stat-label">plant-forward</span>
+              <div className="stat-card">
+                <span className="stat-icon stat-icon-peach" aria-hidden="true">
+                  ♧
+                </span>
+                <div>
+                  <span className="stat-number">{vegetarianCount}</span>
+                  <span className="stat-label">plant-forward</span>
+                </div>
               </div>
-            </div>
-            <div className="stat-card">
-              <span className="stat-icon stat-icon-yellow" aria-hidden="true">
-                ◷
-              </span>
-              <div>
-                <span className="stat-number">{averageTime} min</span>
-                <span className="stat-label">average cook time</span>
+              <div className="stat-card">
+                <span className="stat-icon stat-icon-yellow" aria-hidden="true">
+                  ◷
+                </span>
+                <div>
+                  <span className="stat-number">{averageTime} min</span>
+                  <span className="stat-label">average cook time</span>
+                </div>
               </div>
-            </div>
+            </section>
           </section>
 
           <section className="collection-section" aria-labelledby="collection-title">
