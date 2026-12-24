@@ -3,7 +3,7 @@
 :root {
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
   color: #45483d;
-  background: #faf9f5;
+  background: #f7f6f0;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -18,6 +18,8 @@
   --green-dark: #43563e;
   --orange: #bf7654;
   --line: #e9e7de;
+  --shadow-soft: 0 12px 32px rgb(52 60 43 / 6%);
+  --shadow-card: 0 18px 38px rgb(52 60 43 / 12%);
   --serif: 'DM Serif Display', Georgia, serif;
 }
 
@@ -29,6 +31,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background:
+    radial-gradient(ellipse at 92% 3%, rgb(227 231 214 / 46%), transparent 29rem),
+    radial-gradient(ellipse at 4% 55%, rgb(245 231 211 / 28%), transparent 25rem),
+    #f7f6f0;
 }
 
 button,

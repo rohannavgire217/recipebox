@@ -94,6 +94,16 @@ function RecipeDetailsDialog({ recipe, isFavorite, onClose, onToggleFavorite }) 
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem('recipebox-theme')
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      return savedTheme
+    }
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light'
+  })
   const [activeView, setActiveView] = useState('discover')
   const [category, setCategory] = useState('all')
   const [activeFilter, setActiveFilter] = useState('all')
@@ -132,6 +142,10 @@ function App() {
   const pageTitle =
     activeView === 'saved' ? 'Your saved recipes' : 'Find your next favorite.'
 
+  useEffect(() => {
+    window.localStorage.setItem('recipebox-theme', theme)
+  }, [theme])
+
   function toggleFavorite(recipeId) {
     setFavourites((currentFavourites) =>
       currentFavourites.includes(recipeId)
@@ -148,7 +162,7 @@ function App() {
   }
 
   return (
-    <div className="dashboard-shell">
+    <div className="dashboard-shell" data-theme={theme}>
       <aside className="sidebar">
         <a
           className="brand"
@@ -208,7 +222,14 @@ function App() {
       </aside>
 
       <main className="dashboard-main" id="home">
-        <Header />
+        <Header
+          theme={theme}
+          onToggleTheme={() =>
+            setTheme((currentTheme) =>
+              currentTheme === 'light' ? 'dark' : 'light',
+            )
+          }
+        />
 
         <div className="dashboard-content">
           <section className="welcome-row">
