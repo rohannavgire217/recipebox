@@ -18,6 +18,10 @@ Add an entry to `src/data/recipes.js` with a unique `id`, `name`, `category`,
 boolean displays a vegetarian badge. The app maps over the recipe data, so new
 entries appear automatically.
 
+Search by recipe name, filter by meal category, prep time, or vegetarian
+options, sort by cook time, show saved favourites, and select any card to see
+its complete ingredient list.
+
 ## Build and lint
 
 ```sh

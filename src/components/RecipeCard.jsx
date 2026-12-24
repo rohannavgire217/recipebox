@@ -1,12 +1,30 @@
 import IngredientList from './IngredientList.jsx'
 
-function RecipeCard({ recipe }) {
+function RecipeCard({ recipe, isFavorite, onToggleFavorite, onSelect }) {
   return (
     <article className="recipe-card">
       <div className="recipe-image-wrap">
-        <img className="recipe-image" src={recipe.image} alt={recipe.name} />
+        <img
+          className="recipe-image"
+          src={recipe.image}
+          alt={recipe.name}
+          loading="lazy"
+        />
         <span className="recipe-category">{recipe.category}</span>
         {recipe.veg && <span className="diet-badge">VEG</span>}
+        <button
+          aria-label={
+            isFavorite
+              ? `Remove ${recipe.name} from saved recipes`
+              : `Save ${recipe.name}`
+          }
+          aria-pressed={isFavorite}
+          className={`favorite-button ${isFavorite ? 'is-favorite' : ''}`}
+          onClick={onToggleFavorite}
+          type="button"
+        >
+          {isFavorite ? '♥' : '♡'}
+        </button>
       </div>
       <div className="recipe-details">
         <div className="recipe-title-row">
@@ -16,7 +34,16 @@ function RecipeCard({ recipe }) {
           </span>
         </div>
         <IngredientList ingredients={recipe.ingredients} />
+        <span className="card-view-label">
+          Open recipe <span aria-hidden="true">↗</span>
+        </span>
       </div>
+      <button
+        aria-label={`View ${recipe.name} details`}
+        className="recipe-card-open"
+        onClick={onSelect}
+        type="button"
+      />
     </article>
   )
 }

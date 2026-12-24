@@ -3,6 +3,7 @@ const recipes = [
     id: 'lemon-pasta',
     name: 'Lemony Parmesan Pasta',
     category: 'WEEKDAY FAVORITE',
+    mealCategory: 'Dinner',
     time: 20,
     image:
       'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85',
@@ -20,6 +21,7 @@ const recipes = [
     id: 'tomato-toast',
     name: 'Tomato & Ricotta Toast',
     category: 'QUICK LUNCH',
+    mealCategory: 'Lunch',
     time: 15,
     image:
       'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=85',
@@ -36,6 +38,7 @@ const recipes = [
     id: 'crispy-salmon',
     name: 'Crispy Salmon Bowls',
     category: 'FEEL-GOOD',
+    mealCategory: 'Dinner',
     time: 30,
     image:
       'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=85',
@@ -53,6 +56,7 @@ const recipes = [
     id: 'green-goddess',
     name: 'Green Goddess Salad',
     category: 'FRESH & BRIGHT',
+    mealCategory: 'Lunch',
     time: 18,
     image:
       'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85',
@@ -69,6 +73,7 @@ const recipes = [
     id: 'chickpea-curry',
     name: 'Cozy Chickpea Curry',
     category: 'ONE-POT WONDER',
+    mealCategory: 'Dinner',
     time: 35,
     image:
       'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85',
@@ -86,6 +91,7 @@ const recipes = [
     id: 'roast-chicken',
     name: 'Herby Roast Chicken',
     category: 'SUNDAY SUPPER',
+    mealCategory: 'Dinner',
     time: 55,
     image:
       'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=85',
@@ -103,6 +109,7 @@ const recipes = [
     id: 'berry-oats',
     name: 'Jammy Berry Overnight Oats',
     category: 'SLOW MORNING',
+    mealCategory: 'Breakfast',
     time: 10,
     image:
       'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=900&q=85',
@@ -119,6 +126,7 @@ const recipes = [
     id: 'mushroom-risotto',
     name: 'Mushroom & Thyme Risotto',
     category: 'TAKE YOUR TIME',
+    mealCategory: 'Dinner',
     time: 40,
     image:
       'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=85',
@@ -129,6 +137,24 @@ const recipes = [
       'Parmesan',
       'Fresh thyme',
       'White wine',
+    ],
+    veg: true,
+  },
+  {
+    id: 'apple-crumble',
+    name: 'Warm Apple Berry Crumble',
+    category: 'SOMETHING SWEET',
+    mealCategory: 'Dessert',
+    time: 45,
+    image:
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85',
+    ingredients: [
+      'Apples',
+      'Mixed berries',
+      'Rolled oats',
+      'Brown sugar',
+      'Butter',
+      'Cinnamon',
     ],
     veg: true,
   },

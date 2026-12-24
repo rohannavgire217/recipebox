@@ -1,16 +1,22 @@
 function Header() {
+  const today = new Intl.DateTimeFormat('en', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(new Date())
+
   return (
-    <header className="site-header">
-      <a className="brand" href="/" aria-label="The Cozy Table home">
-        <span className="brand-mark" aria-hidden="true">
-          ct
+    <header className="topbar">
+      <div>
+        <p className="topbar-kicker">YOUR LITTLE CORNER OF THE INTERNET</p>
+        <p className="topbar-date">{today}</p>
+      </div>
+      <div className="profile-chip">
+        <span className="profile-avatar" aria-hidden="true">
+          ♡
         </span>
-        <span>The Cozy Table</span>
-      </a>
-      <p className="header-note">A home for the recipes you come back to.</p>
-      <span className="header-sparkle" aria-hidden="true">
-        ✳
-      </span>
+        <span className="profile-name">Home cook</span>
+      </div>
     </header>
   )
 }
