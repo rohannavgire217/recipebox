@@ -605,6 +605,29 @@
   font-weight: 700;
 }
 
+.time-filter {
+  min-width: 190px;
+  margin-left: auto;
+  display: grid;
+  grid-template-columns: auto minmax(100px, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: #77796d;
+  font-size: 9px;
+}
+
+.time-filter strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.time-filter input {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
 .results-caption {
   margin: 0 0 12px;
   display: flex;
@@ -1298,6 +1321,13 @@ input:focus-visible {
     align-items: flex-start;
     flex-direction: column;
     gap: 7px;
+  }
+
+  .time-filter {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: auto minmax(100px, 1fr);
+    margin: 4px 0 0;
   }
 
   .category-list {
@@ -2134,6 +2164,18 @@ input:focus-visible {
   background: #354331;
   color: #dce8d1;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+.dashboard-shell[data-theme='dark'] .time-filter {
+  color: #d4d4d8;
+}
+
+.dashboard-shell[data-theme='dark'] .time-filter strong {
+  color: #f4f4f5;
+}
+
+.dashboard-shell[data-theme='dark'] .time-filter input {
+  accent-color: #10b981;
 }
 
 .dashboard-shell[data-theme='dark'] .favourites-toggle {

@@ -8,6 +8,7 @@ const defaultOptions = {
   activeView: 'discover',
   category: 'all',
   favourites: [],
+  maxTime: 60,
   search: '',
   showFavouritesOnly: false,
   sortOrder: 'featured',
@@ -54,6 +55,19 @@ test('favourites-only combines with other filters', () => {
   assert.deepEqual(
     results.map((recipe) => recipe.id),
     ['crispy-salmon'],
+  )
+})
+
+test('maximum cooking time excludes recipes that take longer', () => {
+  const results = filterRecipes(recipes, {
+    ...defaultOptions,
+    category: 'Dinner',
+    maxTime: 30,
+  })
+
+  assert.deepEqual(
+    results.map((recipe) => recipe.id),
+    ['lemon-pasta', 'crispy-salmon'],
   )
 })
 

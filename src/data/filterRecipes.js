@@ -4,6 +4,7 @@ function filterRecipes(recipes, options) {
     activeView,
     category,
     favourites,
+    maxTime,
     search,
     showFavouritesOnly,
     sortOrder,
@@ -18,6 +19,7 @@ function filterRecipes(recipes, options) {
         (!showFavouritesOnly || isFavourite)
       const matchesCategory =
         category === 'all' || recipe.mealCategory === category
+      const matchesTime = recipe.time <= maxTime
       const matchesFilter =
         activeFilter === 'all' ||
         (activeFilter === 'quick' && recipe.time <= 20) ||
@@ -26,6 +28,7 @@ function filterRecipes(recipes, options) {
       return (
         matchesView &&
         matchesCategory &&
+        matchesTime &&
         matchesFilter &&
         (!query || recipe.name.toLowerCase().includes(query))
       )

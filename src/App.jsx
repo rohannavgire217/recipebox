@@ -111,6 +111,7 @@ function App() {
   const [sortOrder, setSortOrder] = useState('featured')
   const [favourites, setFavourites] = useState([])
   const [showFavouritesOnly, setShowFavouritesOnly] = useState(false)
+  const [maxTime, setMaxTime] = useState(60)
   const [selectedRecipe, setSelectedRecipe] = useState(null)
 
   const filteredRecipes = useMemo(
@@ -120,6 +121,7 @@ function App() {
         activeView,
         category,
         favourites,
+        maxTime,
         search,
         showFavouritesOnly,
         sortOrder,
@@ -129,6 +131,7 @@ function App() {
       activeView,
       category,
       favourites,
+      maxTime,
       search,
       showFavouritesOnly,
       sortOrder,
@@ -159,6 +162,15 @@ function App() {
     setCategory('all')
     setActiveFilter('all')
     setSearch('')
+  }
+
+  function resetFilters() {
+    setActiveView('discover')
+    setCategory('all')
+    setActiveFilter('all')
+    setSearch('')
+    setShowFavouritesOnly(false)
+    setMaxTime(60)
   }
 
   return (
@@ -344,6 +356,20 @@ function App() {
                   </button>
                 ))}
               </div>
+              <label className="time-filter">
+                <span>
+                  Max time: <strong>{maxTime} min</strong>
+                </span>
+                <input
+                  aria-label="Maximum cooking time"
+                  max="60"
+                  min="10"
+                  onChange={(event) => setMaxTime(Number(event.target.value))}
+                  step="5"
+                  type="range"
+                  value={maxTime}
+                />
+              </label>
             </div>
 
             {filteredRecipes.length > 0 ? (
@@ -380,14 +406,10 @@ function App() {
                 </p>
                 <button
                   className="text-button"
-                  onClick={() => {
-                    selectView('discover')
-                    setShowFavouritesOnly(false)
-                    setActiveFilter('all')
-                  }}
+                  onClick={resetFilters}
                   type="button"
                 >
-                  Explore all recipes <span aria-hidden="true">→</span>
+                  Reset filters <span aria-hidden="true">↺</span>
                 </button>
               </div>
             )}
