@@ -30,6 +30,23 @@ test('search is case-insensitive and matches recipe names', () => {
   )
 })
 
+test('all recipes have unique ids and complete card data', () => {
+  const ids = recipes.map((recipe) => recipe.id)
+  const mealCategories = ['Breakfast', 'Lunch', 'Dinner', 'Dessert']
+
+  assert.equal(new Set(ids).size, ids.length)
+  assert.ok(recipes.length > 9)
+
+  for (const recipe of recipes) {
+    assert.ok(recipe.name)
+    assert.ok(mealCategories.includes(recipe.mealCategory))
+    assert.ok(recipe.time > 0)
+    assert.ok(recipe.image)
+    assert.ok(recipe.ingredients.length > 0)
+    assert.equal(typeof recipe.veg, 'boolean')
+  }
+})
+
 test('category and search filters apply together', () => {
   const results = filterRecipes(recipes, {
     ...defaultOptions,
@@ -67,7 +84,7 @@ test('maximum cooking time excludes recipes that take longer', () => {
 
   assert.deepEqual(
     results.map((recipe) => recipe.id),
-    ['lemon-pasta', 'crispy-salmon'],
+    ['lemon-pasta', 'crispy-salmon', 'veggie-tacos'],
   )
 })
 
