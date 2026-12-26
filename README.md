@@ -22,6 +22,11 @@ Search by recipe name, filter by meal category, prep time, or vegetarian
 options, sort by cook time, show saved favourites, and select any card to see
 its complete ingredient list.
 
+The Explore real recipes section searches TheMealDB (starting with paneer).
+Selecting an API recipe opens a React Router detail page with ingredients,
+instructions, cuisine, and source links. Local recipes continue to work when
+TheMealDB is unavailable.
+
 ## Build and lint
 
 ```sh
