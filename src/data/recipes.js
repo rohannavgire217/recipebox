@@ -235,8 +235,7 @@ const recipes = [
     category: 'SOMETHING SWEET',
     mealCategory: 'Dessert',
     time: 15,
-    image:
-      'https://images.unsplash.com/photo-1505253216365-17168a620a39?auto=format&fit=crop&w=900&q=85',
+    image: '/image.png',
     ingredients: [
       'Chia seeds',
       'Coconut milk',

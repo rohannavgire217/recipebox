@@ -1,6 +1,7 @@
 import IngredientList from './IngredientList.jsx'
+import { Link } from 'react-router-dom'
 
-function RecipeCard({ recipe, isFavorite, onToggleFavorite, onSelect }) {
+function RecipeCard({ recipe, isFavorite, onToggleFavorite }) {
   return (
     <article className="recipe-card">
       <div className="recipe-image-wrap">
@@ -29,21 +30,26 @@ function RecipeCard({ recipe, isFavorite, onToggleFavorite, onSelect }) {
       <div className="recipe-details">
         <div className="recipe-title-row">
           <h2>{recipe.name}</h2>
-          <span className="recipe-time" aria-label={`${recipe.time} minutes`}>
-            <span aria-hidden="true">◷</span> {recipe.time} min
-          </span>
+          {Number.isFinite(recipe.time) ? (
+            <span className="recipe-time" aria-label={`${recipe.time} minutes`}>
+              <span aria-hidden="true">◷</span> {recipe.time} min
+            </span>
+          ) : (
+            <span className="recipe-time">Time varies</span>
+          )}
         </div>
         <IngredientList ingredients={recipe.ingredients} />
         <span className="card-view-label">
           Open recipe <span aria-hidden="true">↗</span>
         </span>
       </div>
-      <button
+      <Link
         aria-label={`View ${recipe.name} details`}
         className="recipe-card-open"
-        onClick={onSelect}
-        type="button"
-      />
+        to={`/recipe/${encodeURIComponent(recipe.id)}`}
+      >
+        <span className="visually-hidden">View {recipe.name} details</span>
+      </Link>
     </article>
   )
 }
