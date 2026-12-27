@@ -1,8 +1,69 @@
-# RecipeBox
+# Sunlit Pantry | Everyday Recipes
 
-A responsive recipe collection and weekly meal planner built with React and
-Vite. Save favourite recipes, plan meals across the week, and create a shopping
-list from the ingredients you need.
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![React Router](https://img.shields.io/badge/Routing-React%20Router-CA4245?logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+[![TheMealDB](https://img.shields.io/badge/API-TheMealDB-F59E0B)](https://www.themealdb.com/)
+
+A responsive recipe discovery and weekly meal planning app built with React,
+Vite, and React Router. Search live recipes with TheMealDB, save favourites,
+plan meals across the week, and build a shopping list. Favourites and plans
+persist in `localStorage`.
+
+- **Live demo:** Not deployed yet
+- **Repository:** [rohannavgire217/recipebox](https://github.com/rohannavgire217/recipebox)
+
+## Screenshots
+
+Screenshots are not included yet. Add desktop and mobile captures under
+`docs/screenshots/` and link them here when available.
+
+## Features
+
+- **Recipe discovery:** Search TheMealDB (initially showing paneer results) and
+  filter recipes by category. The local collection also supports cooking-time,
+  vegetarian, and saved-favourites filters.
+- **Recipe details:** Open `/recipe/:id` for ingredients, instructions, cuisine,
+  and source links. API recipes show loading, empty, and error states.
+- **Weekly meal planner:** Add recipes to any day from a recipe detail page,
+  remove them from `/planner`, and view the week's meals.
+- **Shopping list:** Combine the week's ingredients into one list with
+  case-insensitive duplicate removal.
+- **Persistent state:** React Context shares favourites and the weekly plan
+  without prop chains; `localStorage` keeps them across browser sessions.
+
+## Project structure
+
+```text
+├── public/
+│   └── _redirects
+├── src/
+│   ├── components/
+│   │   ├── DashboardLayout.jsx
+│   │   ├── Header.jsx
+│   │   ├── IngredientList.jsx
+│   │   └── RecipeCard.jsx
+│   ├── context/
+│   │   ├── plannerContext.js
+│   │   ├── PlannerProvider.jsx
+│   │   └── usePlanner.js
+│   ├── data/
+│   │   ├── filterRecipes.js
+│   │   ├── filterRecipes.test.js
+│   │   ├── mealDb.js
+│   │   ├── mealDb.test.js
+│   │   ├── shoppingList.js
+│   │   └── shoppingList.test.js
+│   ├── pages/
+│   │   ├── HomePage.jsx
+│   │   ├── PlannerPage.jsx
+│   │   └── RecipePage.jsx
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+└── index.html
+```
 
 ## Run locally
 
@@ -11,44 +72,21 @@ npm install
 npm run dev
 ```
 
-## Add a recipe
-
-Add an entry to `src/data/recipes.js` with a unique `id`, `name`, `category`,
-`time` in minutes, `image` URL, and an `ingredients` array. The optional `veg`
-boolean displays a vegetarian badge. The app maps over the recipe data, so new
-entries appear automatically.
-
-Search by recipe name, filter by meal category, prep time, or vegetarian
-options, sort by cook time, show saved favourites, and select any card to see
-its complete ingredient list.
-
-The Explore real recipes section searches TheMealDB (starting with paneer).
-Selecting an API recipe opens a React Router detail page with ingredients,
-instructions, cuisine, and source links. Local recipes continue to work when
-TheMealDB is unavailable.
-
-## Weekly meal planner
-
-Open **Meal planner** in the sidebar or visit `/planner`. From any recipe detail
-page, choose a day and select **Add to plan**. The planner lets you remove meals
-and automatically combines their ingredients into a duplicate-free shopping
-list. Favourites and the plan are saved in browser `localStorage`.
-
-## Screenshots
-
-Screenshots are not included yet. Run `npm run dev` to view the responsive
-recipe collection and weekly planner locally.
-
-## Deploy
-
-Build the app with `npm run build` and deploy the generated `dist/` directory
-to Netlify or Vercel. The `public/_redirects` file enables Netlify fallback
-routing for refreshing nested pages such as `/planner`.
-
-## Build and lint
+## Build and verify
 
 ```sh
 npm run build
 npm run lint
 npm test
 ```
+
+## Deploy
+
+Build the app with `npm run build` and deploy the generated `dist/` directory.
+
+- **Netlify:** Use `npm run build` as the build command and `dist` as the
+  publish directory. `public/_redirects` configures the SPA fallback so
+  refreshing `/planner` or a recipe route serves the app.
+- **Vercel:** Import the repository, select the Vite preset, use `npm run build`
+  as the build command, and set `dist` as the output directory. Confirm direct
+  navigation and refreshes on `/planner` and `/recipe/:id` after deployment.
