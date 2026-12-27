@@ -4,6 +4,7 @@ import RecipeCard from '../components/RecipeCard.jsx'
 import filterRecipes from '../data/filterRecipes.js'
 import { searchMeals } from '../data/mealDb.js'
 import recipes from '../data/recipes.js'
+import usePlanner from '../context/usePlanner.js'
 
 const categories = [
   { id: 'all', label: 'All' },
@@ -18,7 +19,8 @@ const filters = [
   { id: 'vegetarian', label: 'Vegetarian' },
 ]
 
-function HomePage({ favourites, onToggleFavourite }) {
+function HomePage() {
+  const { favourites, toggleFavourite } = usePlanner()
   const [searchParams, setSearchParams] = useSearchParams()
   const activeView = searchParams.get('view') === 'saved' ? 'saved' : 'discover'
   const [category, setCategory] = useState('all')
@@ -242,7 +244,7 @@ function HomePage({ favourites, onToggleFavourite }) {
                 key={recipe.id}
                 recipe={recipe}
                 isFavorite={favourites.includes(recipe.id)}
-                onToggleFavorite={() => onToggleFavourite(recipe.id)}
+                onToggleFavorite={() => toggleFavourite(recipe.id)}
               />
             ))}
           </div>
@@ -336,7 +338,7 @@ function HomePage({ favourites, onToggleFavourite }) {
                   key={recipe.id}
                   recipe={recipe}
                   isFavorite={favourites.includes(recipe.id)}
-                  onToggleFavorite={() => onToggleFavourite(recipe.id)}
+                  onToggleFavorite={() => toggleFavourite(recipe.id)}
                 />
               ))}
             </div>

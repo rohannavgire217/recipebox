@@ -1,7 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import Header from './Header.jsx'
+import usePlanner from '../context/usePlanner.js'
 
-function DashboardLayout({ theme, onToggleTheme, favouriteCount }) {
+function DashboardLayout({ theme, onToggleTheme }) {
+  const { favourites } = usePlanner()
+
   return (
     <div className="dashboard-shell" data-theme={theme}>
       <aside className="sidebar">
@@ -36,7 +39,18 @@ function DashboardLayout({ theme, onToggleTheme, favouriteCount }) {
               ♡
             </span>
             Saved recipes
-            <span className="nav-count">{favouriteCount}</span>
+            <span className="nav-count">{favourites.length}</span>
+          </NavLink>
+          <NavLink
+            className={({ isActive }) =>
+              `nav-link ${isActive ? 'active' : ''}`
+            }
+            to="/planner"
+          >
+            <span className="nav-icon" aria-hidden="true">
+              ▦
+            </span>
+            Meal planner
           </NavLink>
         </nav>
         <div className="sidebar-bottom">

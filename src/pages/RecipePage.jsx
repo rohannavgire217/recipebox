@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import usePlanner from '../context/usePlanner.js'
+import recipes from '../data/recipes.js'
 import { getMealById } from '../data/mealDb.js'
 
-function RecipePage({ localRecipes, favourites, onToggleFavourite }) {
+function RecipePage() {
+  const {
+    addRecipeToPlan,
+    dayNames,
+    days,
+    favourites,
+    plan,
+    toggleFavourite,
+  } = usePlanner()
   const { id } = useParams()
-  const localRecipe = localRecipes.find((recipe) => recipe.id === id)
+  const localRecipe = recipes.find((recipe) => recipe.id === id)
+  const [selectedDay, setSelectedDay] = useState(days[0])
   const [remoteState, setRemoteState] = useState({
     id: null,
     recipe: null,
@@ -62,6 +73,9 @@ function RecipePage({ localRecipes, favourites, onToggleFavourite }) {
   }
 
   const isFavourite = favourites.includes(recipe.id)
+  const isAlreadyPlanned = plan[selectedDay].some(
+    (plannedRecipe) => plannedRecipe.id === recipe.id,
+  )
 
   return (
     <main className="dashboard-content recipe-page">
@@ -91,12 +105,37 @@ function RecipePage({ localRecipes, favourites, onToggleFavourite }) {
               }
               aria-pressed={isFavourite}
               className={`dialog-favorite ${isFavourite ? 'is-favorite' : ''}`}
-              onClick={() => onToggleFavourite(recipe.id)}
+              onClick={() => toggleFavourite(recipe.id)}
               type="button"
             >
               {isFavourite ? '♥' : '♡'}
             </button>
           </div>
+
+          <section className="add-to-plan" aria-label="Add recipe to meal plan">
+            <label htmlFor="plan-day">Plan this recipe for</label>
+            <div className="add-to-plan-controls">
+              <select
+                id="plan-day"
+                onChange={(event) => setSelectedDay(event.target.value)}
+                value={selectedDay}
+              >
+                {days.map((day) => (
+                  <option key={day} value={day}>
+                    {dayNames[day]}
+                  </option>
+                ))}
+              </select>
+              <button
+                disabled={isAlreadyPlanned}
+                className="plan-button"
+                onClick={() => addRecipeToPlan(selectedDay, recipe)}
+                type="button"
+              >
+                {isAlreadyPlanned ? 'Added to plan' : 'Add to plan'}
+              </button>
+            </div>
+          </section>
 
           <section className="detail-ingredients">
             <h2>Ingredients</h2>

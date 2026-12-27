@@ -1,8 +1,8 @@
-# The Cozy Table
+# RecipeBox
 
-A small, responsive recipe collection built with React and Vite. Each recipe is
-stored in `src/data/recipes.js` and rendered as a card through reusable
-components.
+A responsive recipe collection and weekly meal planner built with React and
+Vite. Save favourite recipes, plan meals across the week, and create a shopping
+list from the ingredients you need.
 
 ## Run locally
 
@@ -27,9 +27,28 @@ Selecting an API recipe opens a React Router detail page with ingredients,
 instructions, cuisine, and source links. Local recipes continue to work when
 TheMealDB is unavailable.
 
+## Weekly meal planner
+
+Open **Meal planner** in the sidebar or visit `/planner`. From any recipe detail
+page, choose a day and select **Add to plan**. The planner lets you remove meals
+and automatically combines their ingredients into a duplicate-free shopping
+list. Favourites and the plan are saved in browser `localStorage`.
+
+## Screenshots
+
+Screenshots are not included yet. Run `npm run dev` to view the responsive
+recipe collection and weekly planner locally.
+
+## Deploy
+
+Build the app with `npm run build` and deploy the generated `dist/` directory
+to Netlify or Vercel. The `public/_redirects` file enables Netlify fallback
+routing for refreshing nested pages such as `/planner`.
+
 ## Build and lint
 
 ```sh
 npm run build
 npm run lint
+npm test
 ```

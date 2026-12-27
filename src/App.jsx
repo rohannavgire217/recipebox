@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import DashboardLayout from './components/DashboardLayout.jsx'
+import PlannerProvider from './context/PlannerProvider.jsx'
 import HomePage from './pages/HomePage.jsx'
+import PlannerPage from './pages/PlannerPage.jsx'
 import RecipePage from './pages/RecipePage.jsx'
-import recipes from './data/recipes.js'
 import './App.css'
 
 function App() {
@@ -17,57 +18,32 @@ function App() {
       ? 'dark'
       : 'light'
   })
-  const [favourites, setFavourites] = useState([])
-
   useEffect(() => {
     window.localStorage.setItem('recipebox-theme', theme)
   }, [theme])
 
-  function toggleFavourite(recipeId) {
-    setFavourites((currentFavourites) =>
-      currentFavourites.includes(recipeId)
-        ? currentFavourites.filter((id) => id !== recipeId)
-        : [...currentFavourites, recipeId],
-    )
-  }
-
   return (
-    <Routes>
-      <Route
-        element={
-          <DashboardLayout
-            theme={theme}
-            onToggleTheme={() =>
-              setTheme((currentTheme) =>
-                currentTheme === 'light' ? 'dark' : 'light',
-              )
-            }
-            favouriteCount={favourites.length}
-          />
-        }
-      >
+    <PlannerProvider>
+      <Routes>
         <Route
-          index
           element={
-            <HomePage
-              favourites={favourites}
-              onToggleFavourite={toggleFavourite}
+            <DashboardLayout
+              theme={theme}
+              onToggleTheme={() =>
+                setTheme((currentTheme) =>
+                  currentTheme === 'light' ? 'dark' : 'light',
+                )
+              }
             />
           }
-        />
-        <Route
-          path="recipe/:id"
-          element={
-            <RecipePage
-              localRecipes={recipes}
-              favourites={favourites}
-              onToggleFavourite={toggleFavourite}
-            />
-          }
-        />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+        >
+          <Route index element={<HomePage />} />
+          <Route path="planner" element={<PlannerPage />} />
+          <Route path="recipe/:id" element={<RecipePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </PlannerProvider>
   )
 }
 
