@@ -8,11 +8,14 @@ function DashboardLayout({ theme, onToggleTheme }) {
   return (
     <div className="dashboard-shell" data-theme={theme}>
       <aside className="sidebar">
-        <NavLink className="brand" to="/" aria-label="Saffron & Salt home">
-          <span className="brand-mark" aria-hidden="true">
-            SS
-          </span>
-          <span className="brand-name">Saffron &amp; Salt</span>
+        <NavLink className="brand" to="/" aria-label="Sunlit Pantry home">
+          <img
+            alt=""
+            aria-hidden="true"
+            className="brand-logo"
+            src="/sunlit-pantry-logo.png"
+          />
+          <span className="brand-name">Sunlit Pantry</span>
         </NavLink>
 
         <p className="sidebar-label">YOUR KITCHEN</p>

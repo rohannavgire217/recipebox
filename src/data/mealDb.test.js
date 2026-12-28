@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  getMealAreas,
   getMealById,
   getMealIngredients,
+  getMealsByArea,
   normalizeMeal,
   searchMeals,
 } from './mealDb.js'
@@ -69,6 +71,50 @@ test('search treats the API null-meals response as an empty result', async (cont
   }))
 
   assert.deepEqual(await searchMeals('no match'), [])
+})
+
+test('area lookup returns cuisine names from TheMealDB', async (context) => {
+  let requestedUrl
+  context.mock.method(globalThis, 'fetch', async (url) => {
+    requestedUrl = url
+    return {
+      ok: true,
+      json: async () => ({
+        meals: [{ strArea: 'Japanese' }, { strArea: 'Mexican' }],
+      }),
+    }
+  })
+
+  assert.deepEqual(await getMealAreas(), ['Japanese', 'Mexican'])
+  assert.equal(requestedUrl, 'https://www.themealdb.com/api/json/v1/1/list.php?a=list')
+})
+
+test('area search normalizes recipe summaries and preserves their cuisine', async (context) => {
+  let requestedUrl
+  context.mock.method(globalThis, 'fetch', async (url) => {
+    requestedUrl = url
+    return {
+      ok: true,
+      json: async () => ({
+        meals: [
+          {
+            idMeal: '52772',
+            strMeal: 'Teriyaki Chicken Casserole',
+            strMealThumb: 'https://example.test/meal.jpg',
+          },
+        ],
+      }),
+    }
+  })
+
+  const [recipe] = await getMealsByArea('Japanese & Korean')
+
+  assert.equal(
+    requestedUrl,
+    'https://www.themealdb.com/api/json/v1/1/filter.php?a=Japanese%20%26%20Korean',
+  )
+  assert.equal(recipe.name, 'Teriyaki Chicken Casserole')
+  assert.equal(recipe.area, 'Japanese & Korean')
 })
 
 test('lookup returns null when the API has no recipe for an id', async (context) => {

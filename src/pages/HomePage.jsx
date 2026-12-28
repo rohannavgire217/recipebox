@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import RecipeCard from '../components/RecipeCard.jsx'
 import filterRecipes from '../data/filterRecipes.js'
-import { searchMeals } from '../data/mealDb.js'
+import { getMealAreas, getMealsByArea, searchMeals } from '../data/mealDb.js'
 import recipes from '../data/recipes.js'
 import usePlanner from '../context/usePlanner.js'
 
@@ -27,21 +27,41 @@ function HomePage() {
   const [activeFilter, setActiveFilter] = useState('all')
   const [maxTime, setMaxTime] = useState(60)
   const [apiSearch, setApiSearch] = useState('paneer')
+  const [submittedSearch, setSubmittedSearch] = useState('paneer')
+  const [selectedArea, setSelectedArea] = useState('')
   const [apiRecipes, setApiRecipes] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [areas, setAreas] = useState([])
+  const [areasLoading, setAreasLoading] = useState(true)
+  const [areasError, setAreasError] = useState('')
+  const [reloadSearch, setReloadSearch] = useState(0)
+  const [reloadAreas, setReloadAreas] = useState(0)
   const searchController = useRef(null)
+  const areasController = useRef(null)
 
   useEffect(() => {
     const controller = new AbortController()
     searchController.current = controller
-    searchMeals('paneer', controller.signal)
+
+    const request = selectedArea
+      ? getMealsByArea(selectedArea, controller.signal)
+      : submittedSearch.trim()
+        ? searchMeals(submittedSearch, controller.signal)
+        : Promise.resolve([])
+
+    request
       .then((meals) => {
-        setApiRecipes(meals)
-        setError('')
+        if (searchController.current === controller) {
+          setApiRecipes(meals)
+          setError('')
+        }
       })
       .catch((requestError) => {
-        if (requestError.name !== 'AbortError') {
+        if (
+          requestError.name !== 'AbortError' &&
+          searchController.current === controller
+        ) {
           setError('We couldn’t reach TheMealDB. Check your connection and try again.')
         }
       })
@@ -57,14 +77,39 @@ function HomePage() {
         searchController.current = null
       }
     }
-  }, [])
+  }, [reloadSearch, selectedArea, submittedSearch])
 
-  useEffect(
-    () => () => {
-      searchController.current?.abort()
-    },
-    [],
-  )
+  useEffect(() => {
+    const controller = new AbortController()
+    areasController.current = controller
+
+    getMealAreas(controller.signal)
+      .then((availableAreas) => {
+        if (areasController.current === controller) {
+          setAreas(availableAreas)
+        }
+      })
+      .catch((requestError) => {
+        if (
+          requestError.name !== 'AbortError' &&
+          areasController.current === controller
+        ) {
+          setAreasError('We couldn’t load the cuisine list. Please try again.')
+        }
+      })
+      .finally(() => {
+        if (areasController.current === controller) {
+          setAreasLoading(false)
+        }
+      })
+
+    return () => {
+      controller.abort()
+      if (areasController.current === controller) {
+        areasController.current = null
+      }
+    }
+  }, [reloadAreas])
 
   const localRecipes = useMemo(
     () =>
@@ -100,31 +145,25 @@ function HomePage() {
   const pageTitle =
     activeView === 'saved' ? 'Your saved recipes' : 'Find your next favorite.'
 
-  async function handleApiSearch(event) {
+  function handleApiSearch(event) {
     event.preventDefault()
-    const query = apiSearch.trim()
-    if (!query) {
-      setApiRecipes([])
-      setError('')
-      return
-    }
-
+    setSelectedArea('')
+    setSubmittedSearch(apiSearch.trim())
     setLoading(true)
     setError('')
-    searchController.current?.abort()
-    const controller = new AbortController()
-    searchController.current = controller
-    try {
-      setApiRecipes(await searchMeals(query, controller.signal))
-    } catch (requestError) {
-      if (requestError.name !== 'AbortError') {
-        setError('We couldn’t reach TheMealDB. Check your connection and try again.')
-      }
-    } finally {
-      if (searchController.current === controller) {
-        setLoading(false)
-      }
-    }
+    setReloadSearch((current) => current + 1)
+  }
+
+  function retryApiSearch() {
+    setLoading(true)
+    setError('')
+    setReloadSearch((current) => current + 1)
+  }
+
+  function retryAreaList() {
+    setAreasLoading(true)
+    setAreasError('')
+    setReloadAreas((current) => current + 1)
   }
 
   function resetFilters() {
@@ -210,13 +249,47 @@ function HomePage() {
           </button>
         </form>
 
+        <div className="api-cuisine-filter">
+          <label htmlFor="cuisine-area">Browse recipes by cuisine</label>
+          <select
+            disabled={areasLoading || areas.length === 0}
+            id="cuisine-area"
+            onChange={(event) => {
+              setSelectedArea(event.target.value)
+              setLoading(true)
+              setError('')
+            }}
+            value={selectedArea}
+          >
+            <option value="">All cuisines · search results</option>
+            {areas.map((area) => (
+              <option key={area} value={area}>
+                {area}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {areasError && (
+          <div className="api-error" role="alert">
+            <p>{areasError}</p>
+            <button
+              className="text-button"
+              onClick={retryAreaList}
+              type="button"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+
         {error && (
           <div className="api-error" role="alert">
             <p>{error}</p>
             <button
               className="text-button"
               disabled={loading}
-              onClick={handleApiSearch}
+              onClick={retryApiSearch}
               type="button"
             >
               Try again
@@ -226,7 +299,9 @@ function HomePage() {
 
         {loading && (
           <p className="api-status" role="status">
-            Finding something delicious…
+            {selectedArea
+              ? `Finding ${selectedArea} recipes…`
+              : 'Finding something delicious…'}
           </p>
         )}
 

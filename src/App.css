@@ -25,22 +25,11 @@
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 43px;
-  height: 43px;
-  display: grid;
+.brand-logo {
+  width: 50px;
+  height: 58px;
   flex: 0 0 auto;
-  place-items: center;
-  border-radius: 15px 15px 15px 4px;
-  background: linear-gradient(145deg, #718768, #496247);
-  box-shadow:
-    0 7px 15px rgb(67 85 60 / 19%),
-    inset 0 1px 0 rgb(255 255 255 / 24%);
-  color: #fffdf6;
-  font-family: var(--serif);
-  font-size: 19px;
-  font-style: italic;
-  letter-spacing: -2px;
+  object-fit: contain;
 }
 
 .brand-name {
@@ -1126,9 +1115,9 @@ input:focus-visible {
     margin: 0;
   }
 
-  .brand-mark {
-    width: 37px;
-    height: 37px;
+  .brand-logo {
+    width: 44px;
+    height: 50px;
   }
 
   .brand-name {
@@ -1187,11 +1176,9 @@ input:focus-visible {
     gap: 8px;
   }
 
-  .brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 12px 12px 12px 4px;
-    font-size: 16px;
+  .brand-logo {
+    width: 38px;
+    height: 43px;
   }
 
   .brand-name {
@@ -2827,6 +2814,31 @@ input:focus-visible {
   opacity: 0.65;
 }
 
+.api-cuisine-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.api-cuisine-filter select {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.api-cuisine-filter select:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .api-recipe-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3008,6 +3020,12 @@ input:focus-visible {
   color: var(--ink);
 }
 
+.dashboard-shell[data-theme='dark'] .api-cuisine-filter select {
+  border-color: var(--line);
+  background: #18181b;
+  color: var(--ink);
+}
+
 .dashboard-shell[data-theme='dark'] .api-search-button {
   border-color: #10b981;
   background: #10b981;
@@ -3061,6 +3079,15 @@ input:focus-visible {
 
   .api-search-button {
     min-height: 39px;
+  }
+
+  .api-cuisine-filter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .api-cuisine-filter select {
+    width: 100%;
   }
 
   .api-recipe-grid {

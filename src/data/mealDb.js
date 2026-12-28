@@ -73,6 +73,24 @@ export async function searchMeals(query, signal) {
   return Array.isArray(meals) ? meals.map(normalizeMeal) : []
 }
 
+export async function getMealAreas(signal) {
+  const areas = await fetchMeals('list.php?a=list', signal)
+  return Array.isArray(areas)
+    ? areas.map((area) => area.strArea?.trim()).filter(Boolean)
+    : []
+}
+
+export async function getMealsByArea(area, signal) {
+  const meals = await fetchMeals(
+    `filter.php?a=${encodeURIComponent(area.trim())}`,
+    signal,
+  )
+
+  return Array.isArray(meals)
+    ? meals.map((meal) => normalizeMeal({ ...meal, strArea: area.trim() }))
+    : []
+}
+
 export async function getMealById(id, signal) {
   const meals = await fetchMeals(`lookup.php?i=${encodeURIComponent(id)}`, signal)
   return Array.isArray(meals) && meals.length > 0
