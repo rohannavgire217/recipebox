@@ -88,5 +88,6 @@ Build the app with `npm run build` and deploy the generated `dist/` directory.
   publish directory. `public/_redirects` configures the SPA fallback so
   refreshing `/planner` or a recipe route serves the app.
 - **Vercel:** Import the repository, select the Vite preset, use `npm run build`
-  as the build command, and set `dist` as the output directory. Confirm direct
-  navigation and refreshes on `/planner` and `/recipe/:id` after deployment.
+  as the build command, and set `dist` as the output directory. The root
+  `vercel.json` rewrites app routes to `index.html` so direct navigation and
+  refreshes on `/planner` and `/recipe/:id` work after deployment.
